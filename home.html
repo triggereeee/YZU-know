@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全部活动与通知 · 「长带知道」YZU Know</title>
+<meta name="description" content="长江大学校园活动与通知聚合：文体、社团、讲座、学习、就业、留学，以及校园、科研、院系、生活、学业、奖学金、服务等分类。数据来自长江大学公开页面。">
+<meta name="keywords" content="长江大学,长带知道,校园活动,讲座,通知公告,奖学金,学业,选课">
+<meta name="author" content="YZU Know（非官方）">
+<meta property="og:type" content="website">
+<meta property="og:title" content="「长带知道」YZU Know">
+<meta property="og:description" content="把长江大学的讲座、活动、通知按 13 个分类整理成一张可搜索的清单。">
+<meta property="og:locale" content="zh_CN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a4f8f'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Songti SC,serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%E5%B8%A6%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#eef3f9">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="dns-prefetch" href="https://unpkg.com">
+<link rel="preload" as="image" href="assets/img/campus-photo.webp">
+<link rel="preload" as="image" href="assets/img/campus.webp">
+<link rel="preload" as="style" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>html, body { background: #fcfbf7; }</style>
+</head>
+<body>
+
+<!-- ========== 顶栏 ========== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <a class="back" href="index.html">← 返回</a>
+      <a class="brand" href="#/" aria-label="回到列表顶部">
+        <span class="brand-cn">长带知道</span>
+        <span class="brand-en">YZU Know</span>
+      </a>
+      <nav class="top-nav" aria-label="站外链接">
+        <a href="https://www.yangtzeu.edu.cn/" target="_blank" rel="noopener">长江大学<i data-lucide="arrow-up-right"></i></a>
+        <a href="https://news.yangtzeu.edu.cn/" target="_blank" rel="noopener">新闻网<i data-lucide="arrow-up-right"></i></a>
+        <a href="https://ehall.yangtzeu.edu.cn/" target="_blank" rel="noopener">办事大厅<i data-lucide="arrow-up-right"></i></a>
+        <a href="#/links">校内平台</a>
+        <a href="#/calendar">活动日历</a>
+        <a href="#/messages">留言区</a>
+        <a href="#/about">信息来源</a>
+      </nav>
+    </div>
+
+    <div class="searchbar">
+      <div class="search-field">
+        <i data-lucide="search" class="search-icon"></i>
+        <input id="search-input" type="search" autocomplete="off" spellcheck="false"
+               placeholder="搜索标题、来源或发布单位（按 / 或 ⌘K 聚焦）" aria-label="搜索条目">
+        <span class="kbd">⌘K</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ========== 主体 ========== -->
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="分类导航"><!-- JS 渲染 --></aside>
+  <main id="view"><!-- JS 渲染 --></main>
+</div>
+
+<!-- ========== 页脚 ========== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <h4>「长带知道」YZU Know</h4>
+      <p style="margin:0 0 6px">非官方的校园信息聚合演示站，版式参考
+        <a href="https://pkuknow.cn/" target="_blank" rel="noopener">pkuknow.cn（北大知道）</a>。</p>
+      <p class="fine" id="stat-line">正在加载统计…</p>
+    </div>
+    <div>
+      <h4>数据来源</h4>
+      <ul>
+        <li><a href="https://yangtzeu.edu.cn/ss.jsp?wbtreeid=1218" target="_blank" rel="noopener">站内检索 ss.jsp?wbtreeid=1218</a></li>
+        <li><a href="https://news.yangtzeu.edu.cn/" target="_blank" rel="noopener">长江大学新闻网</a></li>
+        <li><a href="https://gs.yangtzeu.edu.cn/" target="_blank" rel="noopener">研究生院</a></li>
+        <li><a href="https://rsc.yangtzeu.edu.cn/" target="_blank" rel="noopener">人事处</a></li>
+        <li><a href="docs.html">数据来源与更新手册 →</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>关于本页</h4>
+      <ul>
+        <li><a href="#/links">校内平台导航</a></li>
+        <li><a href="#/about">分类体系与版权说明</a></li>
+        <li><a href="#/calendar">活动日历</a></li>
+        <li><a href="#/messages">留言区</a></li>
+        <li>内容版权归原发布单位所有</li>
+      </ul>
+      <p class="fine">© <span id="year">2026</span> YZU Know · 仅供学习与信息聚合演示</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="data/items.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var flag = null;
+  try { flag = sessionStorage.getItem('yzu-enter'); } catch (e) {}
+  if (!flag && location.search.indexOf('enter') === -1) return;
+  try { sessionStorage.removeItem('yzu-enter'); } catch (e) {}
+  var sels = ['.topbar', '.sidebar', '.view-head', '.quick', '.section-head', '.item', '.footer'];
+  var list = [];
+  sels.forEach(function (sel) {
+    Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) { list.push(el); });
+  });
+  list.forEach(function (el, i) {
+    el.classList.add('stagger');
+    el.style.animationDelay = Math.min(560, i * 26) + 'ms';
+  });
+  // 动画结束后清掉临时类，保证任何情况下内容都回到正常状态
+  setTimeout(function () {
+    list.forEach(function (el) {
+      el.classList.remove('stagger');
+      el.style.animationDelay = '';
+    });
+  }, 1500);
+})();
+</script>
+<script>
+(function () {
+  var back = document.querySelector('.back');
+  if (!back) return;
+  back.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.body.classList.add('leaving');
+    setTimeout(function () { location.href = back.getAttribute('href'); }, 220);
+  });
+})();
+</script>
+</body>
+</html>

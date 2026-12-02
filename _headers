@@ -1,0 +1,25 @@
+# Cloudflare Pages / Netlify 通用响应头
+# 用法：复制到发布根目录，改名为 `_headers`
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+# HTML 不缓存，保证改版立刻生效
+/index.html
+  Cache-Control: no-cache
+
+/home.html
+  Cache-Control: no-cache
+
+# 资源长缓存（文件名没带 hash，改文件时记得改名或加 ?v=）
+/assets/*
+  Cache-Control: public, max-age=604800
+  Access-Control-Allow-Origin: *
+
+/data/*
+  Cache-Control: public, max-age=3600
+
+/assets/img/*
+  Cache-Control: public, max-age=2592000

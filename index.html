@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「长带知道」YZU Know · 长江大学校园信息聚合</title>
+<meta name="description" content="把长江大学的讲座、活动、通知按十三个分类整理成一张可搜索的清单。数据来自长江大学公开页面。">
+<meta name="author" content="YZU Know（非官方）">
+<meta name="theme-color" content="#fcfbf7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="「长带知道」YZU Know">
+<meta property="og:description" content="长江水，一天流一页。长江大学校园活动与通知的聚合检索。">
+<meta property="og:locale" content="zh_CN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a4f8f'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Songti SC,serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%E5%B8%A6%3C/text%3E%3C/svg%3E">
+<style>
+  /* ------------------------------------------------------------
+     封面页：纸色底 + 手绘江景，文字压在左上，图铺在下半屏
+     ------------------------------------------------------------ */
+  :root {
+    --paper: #fcfbf7;
+    --ink: #1b1a17;
+    --ink-soft: #3d3b36;
+    --muted: #767268;
+    --line: #d8d3c6;
+    --ink-blue: #1a4f8f;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+      "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --serif: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "SimSun",
+      Georgia, "Times New Roman", serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .cover {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ---------- 文字区 ---------- */
+  .lead {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(44px, 9vh, 120px) 28px 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 4.4vw, 54px);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.05;
+    margin: 0;
+  }
+
+  h1 .en {
+    display: inline-block;
+    margin-left: 0.45em;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--muted);
+    vertical-align: 0.7em;
+  }
+
+  /* 标题下的一道短线：只用排版分隔，不加说明文字 */
+  .rule {
+    width: clamp(54px, 7vw, 116px);
+    height: 1px;
+    background: var(--ink);
+    margin: clamp(18px, 2.6vh, 30px) 0 0;
+  }
+
+  /* ---------- 进入按钮 ---------- */
+  .enter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 34px;
+    padding: 10px 24px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    transition: background 0.18s, color 0.18s;
+  }
+
+  .enter:hover,
+  .enter:focus-visible {
+    background: var(--ink);
+    color: var(--paper);
+    outline: none;
+  }
+
+
+  /* ---------- 油画风插画 ---------- */
+  .art {
+    flex: 1 1 auto;
+    min-height: 52vh;
+    width: 100%;
+    line-height: 0;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .art {
+    background: linear-gradient(#4f9ad2 0%, #a8cde5 40%, #f2e4cf 52%, #2c6488 54%, #1b4564 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 100%);
+  }
+
+  .art canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  #ry-boat {
+    transform-origin: 50% 78%;
+    animation: bob 7s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  #ry-boat.sailing { animation: none; }
+
+  .lead, .foot { transition: opacity 0.28s ease, transform 0.28s ease; }
+
+  body.departing .lead,
+  body.departing .foot {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  body.departing .art {
+    opacity: 0;
+    transition: opacity 0.34s ease 0.62s;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(3px) rotate(0.25deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #ry-boat { animation: none; }
+  }
+
+  /* ---------- 页脚 ---------- */
+  .foot {
+    position: relative;
+    z-index: 2;
+    padding: 44px 28px 26px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    background: linear-gradient(to bottom, rgba(252, 251, 247, 0) 0%, var(--paper) 46%);
+  }
+
+  .foot a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .foot a:hover { color: var(--ink); border-color: var(--ink); }
+
+  @media (max-width: 680px) {
+    .lead { padding-top: 42px; }
+    .lead { flex: 0 0 auto; }
+    .art { min-height: 0; height: 82vw; max-height: 460px; flex: 0 0 auto; margin: auto 0; }
+    .foot { margin-top: auto; }
+    h1 { letter-spacing: 0.1em; }
+    .foot { padding-bottom: 18px; }
+  }
+</style>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="dns-prefetch" href="https://unpkg.com">
+<link rel="prefetch" href="https://unpkg.com/lucide@latest" as="script" crossorigin>
+</head>
+<body>
+
+<main class="cover">
+
+  <div class="lead">
+    <h1>长带知道<span class="en">YZU Know</span></h1>
+    <div class="rule" aria-hidden="true"></div>
+    <a class="enter" href="home.html">进入长带知道</a>
+  </div>
+
+  <!-- 油画风江景：canvas 现场刷大色块与短笔触（脚本见 assets/paint.js） -->
+  <div class="art" aria-hidden="true">
+    <canvas id="ry-sky"></canvas>
+    <canvas id="ry-cloud"></canvas>
+    <canvas id="ry-mid"></canvas>
+    <canvas id="ry-water"></canvas>
+    <canvas id="ry-boat"></canvas>
+    <canvas id="ry-splash"></canvas>
+  </div>
+  <script src="assets/paint.js"></script>
+  <div class="foot">
+    <span>非官方站点 · 内容版权归原发布单位</span>
+    <a href="https://www.yangtzeu.edu.cn/" target="_blank" rel="noopener">长江大学官网</a>
+  </div>
+
+</main>
+
+<script>
+(function () {
+  var btn = document.querySelector('.enter');
+  if (!btn || !window.yzuExit) return;
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    var href = btn.getAttribute('href');
+    document.body.classList.add('departing');
+    window.yzuExit(function () {
+      try { sessionStorage.setItem('yzu-enter', '1'); } catch (err) {}
+      location.href = href;
+    });
+    setTimeout(function () { location.href = href; }, 3000);
+  });
+  // ?exit=毫秒 只把动画推进到指定时刻、不跳转，方便核对画面
+  var m = location.search.match(/exit(?:=(\d+))?/);
+  if (m) {
+    var freeze = m[1] ? Number(m[1]) : 0;
+    setTimeout(function () {
+      document.body.classList.add('departing');
+      window.yzuExit(null, freeze);
+    }, 200);
+  }
+})();
+</script>
+<!-- 提前把信息页要用到的文档、样式、脚本、图片放进缓存，点进去时不再等 -->
+<script>
+(function () {
+  var assets = [
+    { href: 'home.html' },
+    { href: 'assets/style.css', as: 'style' },
+    { href: 'assets/app.js', as: 'script' },
+    { href: 'data/items.js', as: 'script' },
+    { href: 'assets/img/campus-photo.webp', as: 'image' },
+    { href: 'assets/img/campus.webp', as: 'image' }
+  ];
+  function warm() {
+    assets.forEach(function (a) {
+      if (document.querySelector('link[rel="prefetch"][href="' + a.href + '"]')) return;
+      var l = document.createElement('link');
+      l.rel = 'prefetch';
+      l.href = a.href;
+      if (a.as) l.as = a.as;
+      document.head.appendChild(l);
+    });
+  }
+  if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 1200 });
+  else setTimeout(warm, 700);
+})();
+</script>
+</body>
+</html>
